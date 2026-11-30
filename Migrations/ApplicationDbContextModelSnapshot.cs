@@ -29,6 +29,28 @@ namespace TP1.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Genres");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Drame"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Comédie"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Science-fiction"
+                        });
                 });
 
             modelBuilder.Entity("TP1.Models.Movie", b =>
@@ -41,10 +63,12 @@ namespace TP1.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsAvailable")
+                        .IsConcurrencyToken()
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -52,6 +76,29 @@ namespace TP1.Migrations
                     b.HasIndex("GenreId");
 
                     b.ToTable("Movies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1001,
+                            GenreId = 4,
+                            IsAvailable = true,
+                            Name = "Inception"
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            GenreId = 1,
+                            IsAvailable = true,
+                            Name = "Gladiator"
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            GenreId = 4,
+                            IsAvailable = true,
+                            Name = "Interstellar"
+                        });
                 });
 
             modelBuilder.Entity("TP1.Models.Movie", b =>
@@ -59,7 +106,7 @@ namespace TP1.Migrations
                     b.HasOne("TP1.Models.Genre", "Genre")
                         .WithMany("Movies")
                         .HasForeignKey("GenreId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Genre");

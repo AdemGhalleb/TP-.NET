@@ -23,13 +23,77 @@ namespace TP1.Migrations.RentalDb
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MembershipTypeId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("MembershipTypeId");
+
                     b.ToTable("Customers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "amal@example.com",
+                            MembershipTypeId = 2,
+                            Name = "Amal Ben Salah"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "youssef@example.com",
+                            MembershipTypeId = 1,
+                            Name = "Youssef Trabelsi"
+                        });
+                });
+
+            modelBuilder.Entity("MembershipType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DiscountPercent")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MembershipTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DiscountPercent = 0,
+                            Name = "Standard"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DiscountPercent = 10,
+                            Name = "Premium"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DiscountPercent = 20,
+                            Name = "Gold"
+                        });
                 });
 
             modelBuilder.Entity("Rental", b =>
@@ -49,7 +113,36 @@ namespace TP1.Migrations.RentalDb
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CustomerId");
+
                     b.ToTable("Rentals");
+                });
+
+            modelBuilder.Entity("Customer", b =>
+                {
+                    b.HasOne("MembershipType", "MembershipType")
+                        .WithMany()
+                        .HasForeignKey("MembershipTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("MembershipType");
+                });
+
+            modelBuilder.Entity("Rental", b =>
+                {
+                    b.HasOne("Customer", "Customer")
+                        .WithMany("Rentals")
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("Customer", b =>
+                {
+                    b.Navigation("Rentals");
                 });
 #pragma warning restore 612, 618
         }

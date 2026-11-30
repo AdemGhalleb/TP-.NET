@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using TP1.Data;
 using TP1.Models;
 using TP1.Services;
@@ -8,11 +10,16 @@ namespace TP1.Controllers;
 public class ReviewsController : Controller
 {
     private readonly ApplicationDbContext _db;
+    private readonly RentalDbContext _rentalDb;
     private readonly ReviewService _reviewService;
 
-    public ReviewsController(ApplicationDbContext db, ReviewService reviewService)
+    public ReviewsController(
+        ApplicationDbContext db,
+        RentalDbContext rentalDb,
+        ReviewService reviewService)
     {
         _db = db;
+        _rentalDb = rentalDb;
         _reviewService = reviewService;
     }
 
@@ -22,26 +29,29 @@ public class ReviewsController : Controller
         int movieId,
         [Bind(Prefix = "ReviewForm")] ReviewInputModel input)
     {
-        if (await _db.Movies.FindAsync(movieId) == null)
+        var movie = await _db.Movies
+            .Include(item => item.Genre)
+            .FirstOrDefaultAsync(item => item.Id == movieId);
+        if (movie == null)
         {
             return NotFound("The movie could not be found.");
         }
 
         if (!ModelState.IsValid)
         {
-            var movie = await _db.Movies.FindAsync(movieId);
-            if (movie == null)
-            {
-                return NotFound("The movie could not be found.");
-            }
-
             var reviews = await _reviewService.GetByMovieIdAsync(movieId);
+            var customers = await _rentalDb.Customers
+                .AsNoTracking()
+                .OrderBy(customer => customer.Name)
+                .Select(customer => new SelectListItem(customer.Name, customer.Id.ToString()))
+                .ToListAsync();
             ViewData["ReviewError"] = "Please correct the review errors.";
             return View("../Movies/Details", new MovieDetailsViewModel
             {
                 Movie = movie,
                 Reviews = reviews,
-                ReviewForm = input
+                ReviewForm = input,
+                Customers = customers
             });
         }
 

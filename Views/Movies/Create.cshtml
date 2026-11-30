@@ -5,21 +5,17 @@
 <form asp-action="Create" method="post">
     @Html.AntiForgeryToken()
     <div>
-        <label for="Name">Movie name</label>
-        <input id="Name" name="Name" />
-        <span asp-validation-for="Name"></span>
+        <label asp-for="Name">Nom du film</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
     </div>
 
     <div>
-        <label for="GenreId">Genre</label>
-        <select id="GenreId" name="GenreId">
-            <option value="">-- Select a genre --</option>
-            @foreach (var genre in ViewBag.Genres)
-            {
-                <option value="@genre.Value">@genre.Text</option>
-            }
+        <label asp-for="GenreId">Genre</label>
+        <select asp-for="GenreId" class="form-control" asp-items="@ViewBag.Genres">
+            <option value="">-- Sélectionner un genre --</option>
         </select>
-        <span asp-validation-for="GenreId"></span>
+        <span asp-validation-for="GenreId" class="text-danger"></span>
     </div>
 
     <button type="submit">Save movie</button>

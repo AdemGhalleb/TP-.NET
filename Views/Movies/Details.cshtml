@@ -23,6 +23,24 @@
     <div class="alert alert-danger" role="alert">@TempData["Error"]</div>
 }
 
+<div class="mb-4">
+    <p><strong>Disponibilité :</strong> @(Model.Movie.IsAvailable ? "Disponible" : "Loué")</p>
+    @if (Model.Movie.IsAvailable)
+    {
+        <form asp-controller="Movies" asp-action="Rent" method="post" class="d-flex gap-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="movieId" value="@Model.Movie.Id" />
+            <div>
+                <label for="customerId" class="form-label">Client</label>
+                <select id="customerId" name="customerId" class="form-select" asp-items="Model.Customers">
+                    <option value="">Sélectionner un client</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Louer</button>
+        </form>
+    }
+</div>
+
 <div class="card shadow-sm mb-4">
     <div class="card-body d-flex flex-wrap align-items-center gap-4">
         <div>
