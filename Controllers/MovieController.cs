@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using TP1.Models;
 using TP1.Data;
 using TP1.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TP1.Controllers
 {
@@ -28,6 +29,7 @@ namespace TP1.Controllers
         }
 
         // GET: /Movies
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var movies = await _context.Movies
@@ -38,6 +40,7 @@ namespace TP1.Controllers
         }
 
         // GET: /Movies/Details/5
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -70,6 +73,7 @@ namespace TP1.Controllers
         }
 
         // GET: /Movies/Create
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             ViewBag.Genres = new SelectList(
@@ -83,6 +87,7 @@ namespace TP1.Controllers
         // POST: /Movies/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(Movie movie)
         {
             if (!ModelState.IsValid)
@@ -105,6 +110,7 @@ namespace TP1.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize]
         public async Task<IActionResult> Rent(int movieId, int customerId)
         {
             var result = await _rentalService.RentAsync(movieId, customerId);

@@ -1,0 +1,10 @@
+@model IEnumerable<TP1.Services.RentalHistoryItem>
+@{
+    ViewData["Title"] = "Mes locations";
+}
+<h1>Mes locations</h1>
+@if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+@if (TempData["Success"] is string success) { <div class="alert alert-success">@success</div> }
+<table class="table"><thead><tr><th>Film</th><th>Date</th></tr></thead><tbody>
+@foreach (var rental in Model) { <tr><td>@rental.MovieTitle</td><td>@rental.RentedAt.ToLocalTime()</td></tr> }
+</tbody></table>

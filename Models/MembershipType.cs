@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
+namespace TP1.Models;
+
 public class MembershipType
 {
     public int Id { get; set; }

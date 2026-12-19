@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Inscription";
+}
+<h1>Inscription</h1>
+<form asp-action="Register" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label class="form-label" for="email">E-mail</label><input class="form-control" id="email" name="email" type="email" required /></div>
+    <div class="mb-3"><label class="form-label" for="password">Mot de passe</label><input class="form-control" id="password" name="password" type="password" required /></div>
+    <div class="mb-3"><label class="form-label" for="city">Ville</label><input class="form-control" id="city" name="city" required /></div>
+    <button class="btn btn-primary" type="submit">Créer le compte</button>
+</form>

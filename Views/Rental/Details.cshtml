@@ -1,0 +1,10 @@
+@model TP1.Models.Rental
+@{
+    ViewData["Title"] = "Détails de la location";
+}
+<h1>Détails de la location</h1>
+<dl>
+    <dt>Numéro</dt><dd>@Model.Id</dd>
+    <dt>Film</dt><dd>@Model.MovieId</dd>
+    <dt>Date</dt><dd>@Model.RentedAt.ToLocalTime()</dd>
+</dl>
